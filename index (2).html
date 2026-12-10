@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaveri — Finnish Situational & Puhekieli Companion</title>
+  <!-- Tailwind CSS for responsive utility layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono for warm editorial legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            birch: '#F7F3EB',
+            linen: '#EFE9DD',
+            paper: '#FCFBF8',
+            ink: '#1F2421',
+            inkmuted: '#59615C',
+            pine: '#2D5A4C',
+            pinelight: '#E3ECE8',
+            clay: '#C86D51',
+            claylight: '#F7E7E1',
+            ochre: '#D99B26',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Warm Nordic birch paper atmosphere */
+    body {
+      background-color: #F7F3EB;
+      color: #1F2421;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle tactile editorial shadow */
+    .tactile-card {
+      background-color: #FCFBF8;
+      border: 1px solid rgba(31, 36, 33, 0.11);
+      box-shadow: 0 2px 10px rgba(31, 36, 33, 0.04);
+    }
+
+    /* Calm breathing & blinking animation for Kaveri portrait */
+    @keyframes gentleBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.5px); }
+    }
+    @keyframes naturalBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .kaveri-float {
+      animation: gentleBreathe 5.5s ease-in-out infinite;
+    }
+    .kaveri-eyes {
+      transform-origin: center 33px;
+      animation: naturalBlink 6.5s infinite;
+    }
+
+    /* Cross-browser custom range slider styling (Horizontal for mobile) */
+    input[type="range"].kaveri-slider-h {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #E2DACB;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].kaveri-slider-h::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2D5A4C;
+      border: 3px solid #FCFBF8;
+      box-shadow: 0 2px 6px rgba(31, 36, 33, 0.25);
+      cursor: grab;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    input[type="range"].kaveri-slider-h::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.1);
+    }
+
+    /* Vertical slider styling for Desktop (>= 768px) */
+    .vertical-slider-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 230px;
+      width: 44px;
+    }
+    input[type="range"].kaveri-slider-v {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 210px;
+      height: 8px;
+      background: #E2DACB;
+      border-radius: 999px;
+      outline: none;
+      transform: rotate(-90deg);
+      cursor: pointer;
+    }
+    input[type="range"].kaveri-slider-v::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2D5A4C;
+      border: 3px solid #FCFBF8;
+      box-shadow: 0 2px 6px rgba(31, 36, 33, 0.25);
+      cursor: grab;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    /* Smooth card transitions */
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Warm subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC6B6;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pine/20 selection:text-ink">
+
+  <!-- =====================================================================
+       TOP BAR: FRIENDLY KAVERI PORTRAIT (TOP-LEFT) & COMPACT CONTROLS
+       ===================================================================== -->
+  <header class="w-full border-b border-ink/10 bg-paper/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+
+      <!-- TOP-LEFT: Illustrated Peer Character + Dry-Wit Bubble -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <button id="kaveri-portrait-btn" title="Tap to cycle Kaveri → Tuuli → Ville → Päivi" class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-pinelight border border-pine/20 flex items-center justify-center shrink-0 shadow-sm hover:border-clay/50 transition overflow-hidden">
+          <svg id="kaveri-svg" class="w-14 h-14 sm:w-16 sm:h-16 kaveri-float" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrated peer companion">
+            <!-- Warm backdrop circle -->
+            <circle id="char-bg" cx="32" cy="34" r="24" fill="#E9DFCE" />
+            <!-- Back hair layer (for longer/windswept styles) -->
+            <g id="char-hair-back"></g>
+            <!-- Wool sweater / collar shoulders -->
+            <path id="char-sweater" d="M12 60C14 49 22 45 32 45C42 45 50 49 52 60" fill="#2D5A4C" />
+            <path id="char-collar" d="M25 46L32 52L39 46" stroke="#FCFBF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Neck & Head -->
+            <rect id="char-neck" x="28" y="38" width="8" height="9" rx="4" fill="#E2B49A" />
+            <rect id="char-face" x="19" y="16" width="26" height="26" rx="12" fill="#EBC2AA" />
+            <!-- Subtle warm cheek tone -->
+            <circle cx="23.5" cy="34" r="2.2" fill="#D48B74" fill-opacity="0.32" />
+            <circle cx="40.5" cy="34" r="2.2" fill="#D48B74" fill-opacity="0.32" />
+            <!-- Front Hair / Beanie / Sunlit Scarf Layer -->
+            <g id="char-hair">
+              <path d="M18 26C18 16 24 12 32 12C40 12 46 16 46 26C42 21 22 21 18 26Z" fill="#3B332E" />
+            </g>
+            <!-- Expressive Eyebrows -->
+            <g id="char-brows">
+              <line id="brow-left" x1="23" y1="27.5" x2="28.5" y2="27" stroke="#2B2522" stroke-width="2.1" stroke-linecap="round" />
+              <line id="brow-right" x1="35.5" y1="27" x2="41" y2="27.5" stroke="#2B2522" stroke-width="2.1" stroke-linecap="round" />
+            </g>
+            <!-- Eyes (with calm blink) -->
+            <g class="kaveri-eyes">
+              <circle cx="26" cy="31.5" r="2" fill="#1F2421" />
+              <circle cx="38" cy="31.5" r="2" fill="#1F2421" />
+            </g>
+            <!-- Subtle facial details -->
+            <g id="char-extra"></g>
+            <!-- Dry-wit half-smile / smirk -->
+            <path id="char-mouth" d="M27.5 37.5Q32 40 36.5 37" stroke="#2B2522" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+
+        <div class="min-w-0 max-w-xl">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1" role="group" aria-label="Choose character">
+            <button type="button" data-persona-idx="0" class="persona-pill px-2.5 py-1 rounded-lg text-xs font-display font-bold bg-pine text-paper transition">
+              Kaveri
+            </button>
+            <button type="button" data-persona-idx="1" class="persona-pill px-2.5 py-1 rounded-lg text-xs font-display font-medium bg-linen text-inkmuted hover:text-ink transition">
+              Tuuli
+            </button>
+            <button type="button" data-persona-idx="2" class="persona-pill px-2.5 py-1 rounded-lg text-xs font-display font-medium bg-linen text-inkmuted hover:text-ink transition">
+              Ville
+            </button>
+            <button type="button" data-persona-idx="3" class="persona-pill px-2.5 py-1 rounded-lg text-xs font-display font-medium bg-linen text-inkmuted hover:text-ink transition">
+              Päivi
+            </button>
+            <button id="cycle-persona-btn" title="Cycle character" class="text-xs font-mono text-pine hover:text-clay px-1.5 py-0.5 transition">
+              Kaveri · steady peer ↻
+            </button>
+          </div>
+          <p id="kaveri-comment" class="text-sm sm:text-base text-ink leading-snug">
+            Steady footing. Pick a scene or step into an everyday moment.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT CONTROLS: Scene Picker, Dialect, Deck & More Play Menu -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+        <button id="open-scenario-modal-btn" class="px-3.5 py-2 rounded-xl bg-linen hover:bg-pinelight border border-ink/10 text-sm font-medium text-ink flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-pine" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          <span>Scenes</span>
+        </button>
+
+        <button id="toggle-dialect-btn" title="Switch regional spoken Finnish focus" class="px-3 py-2 rounded-xl bg-paper hover:bg-linen border border-ink/10 text-xs sm:text-sm font-mono text-pine transition">
+          TRE · Tampere
+        </button>
+
+        <button id="open-deck-modal-btn" class="px-3.5 py-2 rounded-xl bg-paper hover:bg-linen border border-ink/10 text-sm font-medium text-ink flex items-center gap-1.5 transition">
+          <span>Deck</span>
+          <span id="deck-count" class="px-2 py-0.5 rounded-md bg-pinelight text-pine font-mono text-xs font-semibold">1</span>
+        </button>
+
+        <!-- Dropdown for Extra Playful Activities & Optional Conflict Rehearsal -->
+        <div class="relative">
+          <button id="more-play-btn" type="button" aria-expanded="false" aria-controls="more-play-menu" class="px-3.5 py-2 rounded-xl bg-pine hover:bg-pine/90 text-paper text-sm font-semibold flex items-center gap-1.5 transition shadow-xs">
+            <span>More Play</span>
+            <span class="text-xs">▾</span>
+          </button>
+          <div id="more-play-menu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-paper border border-ink/15 shadow-xl p-2 z-40 space-y-1">
+            <button type="button" data-play-pick="pulse" class="play-menu-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-linen transition">
+              <div class="text-sm font-semibold text-ink">Street Rhythm & Clues</div>
+              <div class="text-xs text-inkmuted">Playful puhekieli clue hunt</div>
+            </button>
+            <button type="button" data-play-pick="echo" class="play-menu-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-linen transition">
+              <div class="text-sm font-semibold text-ink">Pocket Echo & Lines</div>
+              <div class="text-xs text-inkmuted">Everyday replies at your pace</div>
+            </button>
+            <button type="button" data-play-pick="notes" class="play-menu-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-linen transition">
+              <div class="text-sm font-semibold text-ink">Quick Note & Saved Lines</div>
+              <div class="text-xs text-inkmuted">Jot a thought in your language</div>
+            </button>
+            <div class="border-t border-ink/10 my-1"></div>
+            <button type="button" data-play-pick="conflict" class="play-menu-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-claylight/60 transition">
+              <div class="text-sm font-semibold text-clay">Conflict & Boundary Prep</div>
+              <div class="text-xs text-inkmuted">Only when a real confrontation is ahead</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE: CENTRE GAME CANVAS + DESKTOP RIGHT-EDGE SLIDER
+       ===================================================================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-36 md:pb-10 flex flex-col md:flex-row items-stretch gap-6">
+
+    <!-- CENTRE GAME CANVAS -->
+    <section class="flex-1 flex flex-col min-w-0">
+
+        <!-- Active Scene Header & Progression Switcher -->
+        <div class="mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <h1 id="active-scenario-title" class="font-display text-lg sm:text-xl font-bold text-ink truncate">Parcel Delivery Call</h1>
+            <p id="active-scenario-desc" class="text-xs sm:text-sm text-inkmuted truncate">Courier at the downstairs door speaking fast puhekieli.</p>
+          </div>
+
+          <!-- Calm Progression Switcher (Everyday Play -> Clue Hunt -> Quick Note) -->
+          <nav class="flex items-center bg-linen p-1 rounded-xl border border-ink/10 shrink-0 self-start sm:self-center" aria-label="Game Progression">
+            <button data-mode="echo" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-paper text-ink shadow-sm transition">
+              1. Everyday Line
+            </button>
+            <button data-mode="pulse" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkmuted hover:text-ink transition">
+              2. Clue Match
+            </button>
+            <button data-mode="notes" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkmuted hover:text-ink transition">
+              3. Quick Note
+            </button>
+          </nav>
+        </div>
+
+      <!-- DYNAMIC GAME BOARD CONTAINER -->
+      <div id="match-canvas" class="flex-1 rounded-3xl tactile-card p-4 sm:p-6 flex flex-col justify-between relative">
+        <!-- Content rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DESKTOP RIGHT-EDGE CONFIDENCE / PACE SLIDER (>= 768px)
+         =================================================================== -->
+    <aside class="hidden md:flex flex-col items-center justify-between w-36 rounded-3xl tactile-card py-5 px-3 shrink-0 select-none" aria-label="Footing and Pace Control">
+      <div class="text-center">
+        <span class="text-xs font-mono uppercase tracking-wider text-inkmuted block">Footing</span>
+        <span id="desktop-level-badge" class="mt-1.5 inline-block px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-pinelight text-pine">
+          LVL 3
+        </span>
+      </div>
+
+      <div class="text-center my-2">
+        <span class="text-xs font-semibold text-clay block">Sharp</span>
+        <span class="text-xs text-inkmuted block leading-snug mt-0.5">Fast street flow</span>
+      </div>
+
+      <!-- Vertical Range Control with Hover/Focus Tooltip -->
+      <div class="relative vertical-slider-wrapper my-2 group">
+        <div id="desktop-slider-tooltip" role="tooltip" class="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-xl bg-ink text-paper text-xs font-semibold shadow-md whitespace-nowrap transition">
+          Neutral
+        </div>
+        <input id="confidence-slider-desktop" type="range" min="1" max="5" step="1" value="3" title="Neutral — slide 1 (Overwhelmed) to 5 (Sharp)" class="kaveri-slider-v" aria-label="Footing and pace from Overwhelmed (1) to Sharp (5)" />
+      </div>
+
+      <div class="text-center my-2">
+        <span class="text-xs font-semibold text-pine block">Overwhelmed</span>
+        <span class="text-xs text-inkmuted block leading-snug mt-0.5">Slow & steady</span>
+      </div>
+
+      <!-- Footing Readout at Bottom of Desktop Slider -->
+      <div class="w-full pt-2 border-t border-ink/10 text-center space-y-2">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-inkmuted block">Now</span>
+          <span id="desktop-footing-word" class="text-sm font-display font-bold text-pine block">Neutral</span>
+        </div>
+        <button id="panic-ease-desktop" class="w-full py-2 px-2.5 rounded-xl bg-linen hover:bg-claylight border border-ink/10 text-xs font-medium text-ink transition text-center leading-snug">
+          Ease off
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- =====================================================================
+       MOBILE BOTTOM-EDGE CONFIDENCE / PACE SLIDER (< 768px)
+       ===================================================================== -->
+  <footer class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper/95 backdrop-blur-md border-t border-ink/10 px-4 py-3 select-none shadow-lg">
+    <div class="max-w-lg mx-auto">
+      <!-- Footing Word Directly Above Slider on Mobile -->
+      <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+        <span class="text-pine font-semibold">Overwhelmed</span>
+        <span id="mobile-level-label" class="font-display font-bold text-sm text-pine">Neutral</span>
+        <span class="text-clay font-semibold">Sharp</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <input id="confidence-slider-mobile" type="range" min="1" max="5" step="1" value="3" title="Neutral" class="kaveri-slider-h flex-1" aria-label="Footing and pace from Overwhelmed (1) to Sharp (5)" />
+        <button id="panic-ease-mobile" class="px-3.5 py-2 rounded-xl bg-linen active:bg-claylight border border-ink/10 text-xs font-medium text-ink shrink-0">
+          Ease off
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: SCENE & LANGUAGE SETUP
+       ===================================================================== -->
+  <div id="scenario-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-3xl bg-paper border border-ink/15 p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-ink/10 pb-3">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-ink">Pick a Scene</h2>
+          <p class="text-xs sm:text-sm text-inkmuted mt-0.5">Everyday moments or your own situation in any language.</p>
+        </div>
+        <button id="close-scenario-modal" class="p-2 rounded-xl bg-linen hover:bg-claylight text-ink text-sm">✕</button>
+      </div>
+
+      <!-- Home / Framing Language Picker -->
+      <div class="mt-4">
+        <label for="framing-language-select" class="block text-xs font-mono uppercase tracking-wider text-inkmuted mb-1.5">
+          Your Language for Notes
+        </label>
+        <select id="framing-language-select" class="w-full rounded-xl bg-birch border border-ink/15 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-pine">
+          <option value="English">English</option>
+          <option value="Hindi (हिन्दी)">Hindi (हिन्दी)</option>
+          <option value="Arabic (العربية)">Arabic (العربية)</option>
+          <option value="Chinese (中文)">Chinese (中文)</option>
+          <option value="Javanese (Basa Jawa)">Javanese (Basa Jawa)</option>
+          <option value="Spanish (Español)">Spanish (Español)</option>
+          <option value="Russian (Русский)">Russian (Русский)</option>
+        </select>
+      </div>
+
+      <!-- Research-Grounded Urban Presets -->
+      <div class="mt-5">
+        <span class="block text-xs font-mono uppercase tracking-wider text-inkmuted mb-2">
+          Everyday & Situational Scenes
+        </span>
+        <div class="grid grid-cols-1 gap-2.5" id="preset-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Custom User-Authored Scenario Input -->
+      <div class="mt-5 pt-4 border-t border-ink/10">
+        <label for="custom-scenario-input" class="block text-xs font-mono uppercase tracking-wider text-pine font-semibold mb-1.5">
+          Or type your own moment (any language)
+        </label>
+        <textarea id="custom-scenario-input" rows="2" placeholder="e.g., Asking about opening hours or preparing for a tricky landlord check-in..." class="w-full rounded-xl bg-birch border border-ink/15 px-3 py-2.5 text-sm text-ink placeholder-inkmuted/70 focus:outline-none focus:border-pine"></textarea>
+        <div class="mt-2.5 flex justify-end">
+          <button id="build-custom-scenario-btn" class="px-4 py-2.5 rounded-xl bg-pine hover:bg-pine/90 text-paper font-semibold text-sm transition">
+            Start Scene
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: SAVED POCKET DECK (PHRASES & NOTES)
+       ===================================================================== -->
+  <div id="deck-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-paper border border-ink/15 p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-ink/10 pb-3">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-ink">Pocket Deck</h2>
+          <p class="text-xs sm:text-sm text-inkmuted mt-0.5">Lines you kept for real life. No timers, no streaks.</p>
+        </div>
+        <button id="close-deck-modal" class="p-2 rounded-xl bg-linen hover:bg-claylight text-ink text-sm">✕</button>
+      </div>
+
+      <div id="deck-items-container" class="mt-4 space-y-2.5">
+        <!-- Saved phrases injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Non-intrusive peer feedback, never alert())
+       ===================================================================== -->
+  <div id="toast-box" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-300">
+    <div id="toast-text" class="px-4 py-2.5 rounded-xl bg-ink text-paper text-xs sm:text-sm shadow-lg font-medium">
+      Saved to Pocket Deck
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: STATE, ARCHETYPES, SCENES, ACCORDIONS & PLAY MODES
+       ===================================================================== -->
+  <script>
+    /**
+     * KAVERI PROTOTYPE
+     * - Character portrait anchored top-left: Kaveri, Tuuli, Ville, Päivi.
+     * - Readable game typography (minimum body/card text >= 12px-16px).
+     * - Accordions keep extra breakdowns tucked away until tapped.
+     * - Everyday play is default; conflict rehearsal is an opt-in mode.
+     */
+
+    const PERSONAS = [
+      {
+        id: 'kaveri',
+        name: 'Kaveri',
+        tag: 'steady peer',
+        bg: '#E3ECE8',
+        sweater: '#2D5A4C',
+        face: '#EBC2AA',
+        neck: '#DFB196',
+        hairBackHtml: '',
+        hairHtml: `
+          <path d="M18 26C18 16 24 12 32 12C40 12 46 16 46 26C42 21 22 21 18 26Z" fill="#3B332E" />
+          <path d="M22 18C26 15 35 15 41 19" stroke="#574B44" stroke-width="1.5" stroke-linecap="round" />
+        `,
+        extraHtml: '',
+        hint: 'Everyday Finnish kept simple and human.',
+        lines: {
+          1: 'Easy pace. Open the accordions whenever you want extra context.',
+          2: 'Steady footing. You can test a line or just listen along.',
+          3: 'Right in the groove. Spoken Finnish first, notes one tap away.',
+          4: 'Picking up speed—less hand-holding, more natural street phrasing.',
+          5: 'Full street tempo. Unfiltered phrasing ready if you want it.'
+        }
+      },
+      {
+        id: 'tuuli',
+        name: 'Tuuli',
+        tag: 'wind · brisk & light',
+        bg: '#E6ECEF',
+        sweater: '#3D6B7D',
+        face: '#E4B598',
+        neck: '#D8A688',
+        hairBackHtml: `
+          <path d="M15 26C13 33 15 40 19 42L21 34Z" fill="#2E2927" />
+          <path d="M49 25C52 31 50 38 46 41L43 33Z" fill="#2E2927" />
+        `,
+        hairHtml: `
+          <path d="M17 27C17 16 24 11 33 11C42 11 47 17 47 26C43 20 35 18 27 20C22 21 19 24 17 27Z" fill="#2E2927" />
+          <path d="M38 12C44 12 49 16 50 21" stroke="#2E2927" stroke-width="2.2" stroke-linecap="round" />
+        `,
+        extraHtml: '',
+        hint: 'Catch the clipped syllables and breeze through.',
+        lines: {
+          1: 'Gentle breeze—slowed down so clipped endings stand out.',
+          2: 'Easy glide. Notice how spoken words run together.',
+          3: 'Brisk street rhythm. Short, natural lines do the work.',
+          4: 'Fast current—listen for the shape of the sentence.',
+          5: 'Full wind speed. Pure everyday flow.'
+        }
+      },
+      {
+        id: 'ville',
+        name: 'Ville',
+        tag: 'untamed · plain edge',
+        bg: '#F2E5DF',
+        sweater: '#C86D51',
+        face: '#DFAD90',
+        neck: '#D19E80',
+        hairBackHtml: '',
+        hairHtml: `
+          <path d="M18 25C18 16 23 12 32 12C41 12 46 16 46 25L43 21H21L18 25Z" fill="#4A3426" />
+          <path d="M24 12L26 9L30 12L33 8.5L36 12L40 9.5L41 13" stroke="#4A3426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        `,
+        extraHtml: `
+          <path d="M23.5 39Q32 42.5 40.5 39" stroke="#4A3426" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.35" />
+        `,
+        hint: 'No stiff manners or fighting unless a moment actually calls for it.',
+        lines: {
+          1: 'Take it easy. No need to perform or force anything today.',
+          2: 'Plain and simple. Just get across what you need like a normal person.',
+          3: 'Keep it relaxed. Everyday Finnish doesn’t need to be formal.',
+          4: 'Sharper edge ready—useful when someone actually pushes back.',
+          5: 'Untamed mode. Candid, direct lines when you need firm ground.'
+        }
+      },
+      {
+        id: 'paivi',
+        name: 'Päivi',
+        tag: 'sun · clear & warm',
+        bg: '#F6EEDB',
+        sweater: '#D99B26',
+        face: '#ECC4AC',
+        neck: '#DFB399',
+        hairBackHtml: `
+          <circle cx="32" cy="12" r="5.5" fill="#6E4E37" />
+        `,
+        hairHtml: `
+          <path d="M18 27C18 17 24 13 32 13C40 13 46 17 46 27C42 22 36 20 32 20C28 20 22 22 18 27Z" fill="#6E4E37" />
+        `,
+        extraHtml: `
+          <circle cx="26" cy="31.5" r="4.2" stroke="#2D5A4C" stroke-width="1.3" fill="none" />
+          <circle cx="38" cy="31.5" r="4.2" stroke="#2D5A4C" stroke-width="1.3" fill="none" />
+          <line x1="30.2" y1="31.5" x2="33.8" y2="31.5" stroke="#2D5A4C" stroke-width="1.3" />
+        `,
+        hint: 'Unhurried clarity on what a line means in daily life.',
+        lines: {
+          1: 'Clear daylight. Take your time and open notes as you like.',
+          2: 'Unhurried and warm. Every step is reversible.',
+          3: 'Steady clarity. See how the spoken line fits the moment.',
+          4: 'Brighter pace—less translation up front, still yours to control.',
+          5: 'Full daylight on rapid speech. Pick what fits your voice.'
+        }
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        id: 'delivery',
+        title: 'Parcel Delivery Call',
+        tag: 'Everyday Errand',
+        description: 'Courier at the downstairs door speaking fast puhekieli.',
+        turns: [
+          {
+            speaker: 'Courier',
+            puhekieli: 'Moro! Mul ois sulle paketti täs alaovella, pääsetkö avaa vai jätänkö rappuun?',
+            kirjakieli: 'Hei! Minulla olisi sinulle paketti tässä alaovella, pääsetkö avaamaan vai jätänkö rappukäytävään?',
+            meaning: 'Hey, I have a parcel for you at the downstairs door—can you come open it or leave it in the hallway?',
+            note: '"Mul ois" = Minulla olisi · "Avaa" = avaamaan (to open)',
+            responses: [
+              {
+                register: 'Easy & Natural',
+                minLevel: 1,
+                puhekieli: 'Moro! Mä tuun ihan just alas, oota sekunti.',
+                kirjakieli: 'Hei! Minä tulen aivan pian alas, odota sekunti.',
+                meaning: 'Hey! I’m coming right down, wait a second.',
+                impact: 'Friendly, unhurried, and completely natural.'
+              },
+              {
+                register: 'Quick Handoff',
+                minLevel: 2,
+                puhekieli: 'Joo moi, avaan summerilla nyt—pistä vaan oven viereen.',
+                kirjakieli: 'Kyllä hei, avaan summerilla nyt—laita vain oven viereen.',
+                meaning: 'Yeah hi, opening with the buzzer now—just put it by the door.',
+                impact: 'Smooth, practical everyday reply.'
+              },
+              {
+                register: 'Brisk Street Flow',
+                minLevel: 4,
+                puhekieli: 'Moi, oon jo tulossa hissillä—pidä hetki.',
+                kirjakieli: 'Hei, olen jo tulossa hissillä—odota hetki.',
+                meaning: 'Hi, I’m already coming in the lift—hold on a moment.',
+                impact: 'Short and assured without extra fuss.'
+              }
+            ]
+          },
+          {
+            speaker: 'Courier',
+            puhekieli: 'Okei selvä homma, paina vaa sitä nappia nii tuun ylös.',
+            kirjakieli: 'Okei selvä asia, paina vain sitä nappia niin tulen ylös.',
+            meaning: 'Okay got it, just press that button and I’ll come up.',
+            note: '"Selvä homma" = all good · "Vaa" = vain (just)',
+            responses: [
+              {
+                register: 'Warm & Simple',
+                minLevel: 1,
+                puhekieli: 'Nyt on auki. Kiitti!',
+                kirjakieli: 'Nyt ovi on auki. Kiitos!',
+                meaning: 'It’s open now. Thanks!',
+                impact: 'Clean, easy wrap-up like a normal neighbour.'
+              },
+              {
+                register: 'Casual Local',
+                minLevel: 3,
+                puhekieli: 'Jes, ovi aukes nyt. Kiitti paljon!',
+                kirjakieli: 'Kyllä, ovi aukesi nyt. Kiitos paljon!',
+                meaning: 'Yep, door opened now. Thanks a lot!',
+                impact: 'Light, natural closing line.'
+              }
+            ]
+          }
+        ],
+        decoderPairs: [
+          { spoken: 'Mul ois', standard: 'Minulla olisi', meaning: 'I have / I’d have', clue: 'Shortened possessive + conditional' },
+          { spoken: 'Pääsetkö avaa', standard: 'Pääsetkö avaamaan', meaning: 'Can you come open', clue: 'Dropped ending in spoken verb' },
+          { spoken: 'Selvä homma', standard: 'Selvä asia', meaning: 'Got it / all good', clue: 'Everyday spoken agreement' },
+          { spoken: 'Oota sekunti', standard: 'Odota sekunti', meaning: 'Wait a second', clue: 'Dropped "d" in odottaa' }
+        ]
+      },
+      {
+        id: 'daycare',
+        title: 'Daycare Pickup Chat',
+        tag: 'Daily Routine',
+        description: 'Quick pickup chat about rain gear and tomorrow’s trip.',
+        turns: [
+          {
+            speaker: 'Educator',
+            puhekieli: 'Moikka! Tänää oli vähän märkä keli ulkona, ni kuravaatteet jäi kuivauskaappiin. Muistakaa huomenna retkieväät mukaan.',
+            kirjakieli: 'Hei! Tänään oli vähän märkä sää ulkona, joten kuravaatteet jäivät kuivauskaappiin. Muistakaa huomenna retkieväät mukaan.',
+            meaning: 'Hi! It was wet outside today, so rain gear stayed in the drying cabinet. Remember trip snacks tomorrow.',
+            note: '"Kuravaatteet" = rain/mud gear · "Retkieväät" = packed trip snacks',
+            responses: [
+              {
+                register: 'Check Details Calmly',
+                minLevel: 1,
+                puhekieli: 'Kiitos tiedosta! Eli huomenna retkieväät reppuun, entä kuravaatteet?',
+                kirjakieli: 'Kiitos tiedosta! Eli huomenna retkieväät reppuun, entä kuravaatteet?',
+                meaning: 'Thanks! So packed snacks in the bag tomorrow—what about the rain gear?',
+                impact: 'Clear and relaxed—no pressure to catch every syllable.'
+              },
+              {
+                register: 'Easy Parent Chat',
+                minLevel: 3,
+                puhekieli: 'Joo hyvä homma, mä pakkaan eväät aamulla. Kiitti ja huomiseen!',
+                kirjakieli: 'Kyllä hyvä asia, minä pakkaan eväät aamulla. Kiitos ja huomiseen!',
+                meaning: 'Yeah sounds good, I’ll pack snacks in the morning. Thanks, see you tomorrow!',
+                impact: 'Warm, peer-to-peer everyday tone.'
+              }
+            ]
+          }
+        ],
+        decoderPairs: [
+          { spoken: 'Märkä keli', standard: 'Märkä sää', meaning: 'Wet weather / sloppy conditions', clue: 'Keli = outdoor weather/surface' },
+          { spoken: 'Kuravaatteet', standard: 'Sadevaatteet', meaning: 'Rain / mud gear', clue: 'Kura (mud) + vaatteet (clothes)' },
+          { spoken: 'Retkieväät', standard: 'Retkiruoka', meaning: 'Packed trip snacks', clue: 'Retki (trip) + eväät (packed food)' },
+          { spoken: 'Huomiseen', standard: 'Nähdään huomenna', meaning: 'See you tomorrow', clue: 'Quick everyday goodbye' }
+        ]
+      },
+      {
+        id: 'bakery_walk',
+        title: 'Neighbourhood Bakery & Walk',
+        tag: 'Light Social',
+        description: 'Picking up a coffee and bun while taking a slow walk.',
+        turns: [
+          {
+            speaker: 'Counter Person',
+            puhekieli: 'Moi! Tuleeko kahvi tähän vai mukaan, ja otatko tosta pullan?',
+            kirjakieli: 'Hei! Tuleeko kahvi tähän vai mukaan, ja otatko tuosta pullan?',
+            meaning: 'Hi! Is the coffee here or to go, and will you take a bun from there?',
+            note: '"Tähän / mukaan" = here / takeaway · "Tosta" = tuosta (from there)',
+            responses: [
+              {
+                register: 'Relaxed & Friendly',
+                minLevel: 1,
+                puhekieli: 'Mukaan vaan, ja toi korvapuusti kans. Kiitti!',
+                kirjakieli: 'Mukaan vain, ja tuo korvapuusti myös. Kiitos!',
+                meaning: 'To go please, and that cinnamon bun too. Thanks!',
+                impact: 'Effortless everyday ordering.'
+              },
+              {
+                register: 'Warm Local',
+                minLevel: 3,
+                puhekieli: 'Mukaan kiitos, ja yks tommone pulla ois kiva. Hyvää päivää!',
+                kirjakieli: 'Mukaan kiitos, ja yksi tuollainen pulla olisi mukava. Hyvää päivää!',
+                meaning: 'To go thanks, and one bun like that would be nice. Have a good day!',
+                impact: 'Friendly and unhurried.'
+              }
+            ]
+          }
+        ],
+        decoderPairs: [
+          { spoken: 'Mukaan vaan', standard: 'Mukaan vain', meaning: 'To go / takeaway please', clue: 'Vaan = vain (just/please)' },
+          { spoken: 'Tosta', standard: 'Tuosta', meaning: 'From there / that one', clue: 'Elative ending shortened' },
+          { spoken: 'Kans', standard: 'Kanssa / myös', meaning: 'Too / as well', clue: 'Casual everyday "also"' },
+          { spoken: 'Tommone', standard: 'Tuollainen', meaning: 'One like that', clue: 'Spoken demonstrative' }
+        ]
+      },
+      {
+        id: 'conflict_prep',
+        title: 'Upcoming Confrontation / Boundary Prep',
+        tag: 'Opt-In Rehearsal',
+        description: 'Use only when you have a real confrontation or pushback ahead and want to rehearse firm ground.',
+        turns: [
+          {
+            speaker: 'Pushy Counter / Dispute',
+            puhekieli: 'Ei tää nyt näin mee, sun ois pitäny hoitaa tää aiemmin.',
+            kirjakieli: 'Ei tämä nyt näin mene, sinun olisi pitänyt hoitaa tämä aiemmin.',
+            meaning: 'This doesn’t go like this, you should have handled this earlier.',
+            note: 'Rehearsal for real conflict: stay calm, state your side, and keep your footing.',
+            responses: [
+              {
+                register: 'Calm & Firm',
+                minLevel: 1,
+                puhekieli: 'Mä hoidan tän nyt tästä eteenpäin. Katotaan tää selväks.',
+                kirjakieli: 'Minä hoidan tämän nyt tästä eteenpäin. Katsotaan tämä selväksi.',
+                meaning: 'I’m handling this from here now. Let’s get this sorted clearly.',
+                impact: 'Steady boundary without escalating.'
+              },
+              {
+                register: 'Direct Boundary (Level 4+)',
+                minLevel: 4,
+                puhekieli: 'Pidä sä oma puoles, mä pidän omani—nyt katotaan tää loppuun.',
+                kirjakieli: 'Pidä sinä oma puolesi, minä pidän omani—nyt katsotaan tämä loppuun.',
+                meaning: 'You keep your side, I’ll keep mine—now let’s see this through.',
+                impact: 'Firm verbal ground for an actual dispute.'
+              }
+            ]
+          }
+        ],
+        decoderPairs: [
+          { spoken: 'Tästä eteenpäin', standard: 'Tästä eteenpäin', meaning: 'From here onward', clue: 'Forward-looking boundary phrase' },
+          { spoken: 'Selväks', standard: 'Selväksi', meaning: 'Clear / settled', clue: 'Translative case shortened' },
+          { spoken: 'Oma puoles', standard: 'Oma puolesi', meaning: 'Your side / stake', clue: 'Possessive ending clipped' },
+          { spoken: 'Loppuun', standard: 'Loppuun asti', meaning: 'Through to the end', clue: 'Completing the matter' }
+        ]
+      }
+    ];
+
+    const state = {
+      confidenceLevel: 3,
+      personaIndex: 0,
+      dialect: 'Tampere',
+      framingLanguage: 'English',
+      activeScenarioIndex: 0,
+      customScenario: null,
+      activeMode: 'echo', // 'echo' (everyday line) | 'pulse' (clue match) | 'notes' (quick note)
+      turnIndex: 0,
+      selectedResponseIndex: null,
+      accordionOpen: {
+        kirjakieli: false,
+        meaning: false,
+        note: false
+      },
+      decoderSelectedLeft: null,
+      decoderMatchedIds: [],
+      pocketDeck: [
+        {
+          puhekieli: 'Mä tuun ihan just.',
+          meaning: 'I’m coming right away.',
+          context: 'Everyday delivery / transit'
+        }
+      ],
+      quickNoteText: ''
+    };
+
+    const LEVEL_PROFILES = {
+      1: { footing: 'Overwhelmed', label: '1 · Overwhelmed', short: 'LVL 1', openMeaningByDefault: true },
+      2: { footing: 'Guarded', label: '2 · Guarded', short: 'LVL 2', openMeaningByDefault: true },
+      3: { footing: 'Neutral', label: '3 · Neutral', short: 'LVL 3', openMeaningByDefault: false },
+      4: { footing: 'Steady', label: '4 · Steady', short: 'LVL 4', openMeaningByDefault: false },
+      5: { footing: 'Sharp', label: '5 · Sharp', short: 'LVL 5', openMeaningByDefault: false }
+    };
+
+    function getCurrentScenario() {
+      if (state.customScenario) return state.customScenario;
+      return SCENARIOS[state.activeScenarioIndex];
+    }
+
+    function getCurrentPersona() {
+      return PERSONAS[state.personaIndex];
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function speakFinnish(text, rateMultiplier = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio unavailable in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'fi-FI';
+      const levelRate = 0.78 + (state.confidenceLevel * 0.06);
+      utterance.rate = Math.min(1.15, Math.max(0.75, levelRate * rateMultiplier));
+
+      const voices = window.speechSynthesis.getVoices();
+      const fiVoice = voices.find(v => v.lang.toLowerCase().includes('fi'));
+      if (fiVoice) utterance.voice = fiVoice;
+
+      window.speechSynthesis.speak(utterance);
+      showToast(`Playing Finnish (${utterance.rate.toFixed(2)}x)`);
+    }
+
+    function saveToDeck(puhekieli, meaning, context) {
+      const exists = state.pocketDeck.some(item => item.puhekieli === puhekieli);
+      if (!exists) {
+        state.pocketDeck.unshift({ puhekieli, meaning, context });
+        updateDeckBadge();
+        showToast('Saved to Pocket Deck');
+      } else {
+        showToast('Already in Pocket Deck');
+      }
+    }
+
+    function updateDeckBadge() {
+      document.getElementById('deck-count').textContent = state.pocketDeck.length;
+    }
+
+    function updateCharacterExpression(level, easedOff = false) {
+      const persona = getCurrentPersona();
+      document.getElementById('cycle-persona-btn').textContent = `${persona.name} · ${persona.tag} ↻`;
+      document.getElementById('char-bg').setAttribute('fill', persona.bg);
+      document.getElementById('char-sweater').setAttribute('fill', persona.sweater);
+      document.getElementById('char-face').setAttribute('fill', persona.face);
+      document.getElementById('char-neck').setAttribute('fill', persona.neck);
+      document.getElementById('char-hair-back').innerHTML = persona.hairBackHtml;
+      document.getElementById('char-hair').innerHTML = persona.hairHtml;
+      document.getElementById('char-extra').innerHTML = persona.extraHtml;
+
+      document.querySelectorAll('.persona-pill').forEach(btn => {
+        const idx = parseInt(btn.dataset.personaIdx, 10);
+        if (idx === state.personaIndex) {
+          btn.className = 'persona-pill px-2.5 py-1 rounded-lg text-xs font-display font-bold bg-pine text-paper shadow-xs transition';
+        } else {
+          btn.className = 'persona-pill px-2.5 py-1 rounded-lg text-xs font-display font-medium bg-linen text-inkmuted hover:text-ink transition';
+        }
+      });
+
+      const browL = document.getElementById('brow-left');
+      const browR = document.getElementById('brow-right');
+      const mouth = document.getElementById('char-mouth');
+
+      if (level <= 2) {
+        browL.setAttribute('y1', '26.8');
+        browL.setAttribute('y2', '26.5');
+        browR.setAttribute('y1', '26.5');
+        browR.setAttribute('y2', '26.8');
+        mouth.setAttribute('d', 'M27.5 37.2Q32 40.2 36.5 37.2');
+      } else if (level === 3) {
+        browL.setAttribute('y1', '27.5');
+        browL.setAttribute('y2', '26.8');
+        browR.setAttribute('y1', '26.2');
+        browR.setAttribute('y2', '27.2');
+        mouth.setAttribute('d', 'M27.5 37.5Q32 39.8 36.5 36.8');
+      } else {
+        browL.setAttribute('y1', '28.2');
+        browL.setAttribute('y2', '27.0');
+        browR.setAttribute('y1', '25.5');
+        browR.setAttribute('y2', '26.8');
+        mouth.setAttribute('d', 'M27.5 37.8Q32.5 39.5 37 36.2');
+      }
+
+      const commentEl = document.getElementById('kaveri-comment');
+      if (easedOff) {
+        commentEl.textContent = 'Dialled back—no rush. Take your time.';
+      } else {
+        commentEl.textContent = persona.lines[level];
+      }
+    }
+
+    function cyclePersona() {
+      state.personaIndex = (state.personaIndex + 1) % PERSONAS.length;
+      updateCharacterExpression(state.confidenceLevel, false);
+      renderCanvas();
+      const p = getCurrentPersona();
+      showToast(`${p.name} · ${p.tag}`);
+    }
+
+    function selectPersona(idx) {
+      if (idx >= 0 && idx < PERSONAS.length) {
+        state.personaIndex = idx;
+        updateCharacterExpression(state.confidenceLevel, false);
+        renderCanvas();
+        const p = getCurrentPersona();
+        showToast(`${p.name} · ${p.tag}`);
+      }
+    }
+
+    function setConfidenceLevel(newLevel, easedOff = false) {
+      const clamped = Math.min(5, Math.max(1, parseInt(newLevel, 10)));
+      state.confidenceLevel = clamped;
+      state.accordionOpen = {
+        kirjakieli: false,
+        meaning: LEVEL_PROFILES[clamped].openMeaningByDefault,
+        note: false
+      };
+
+      document.getElementById('confidence-slider-mobile').value = clamped;
+      document.getElementById('confidence-slider-desktop').value = clamped;
+
+      const profile = LEVEL_PROFILES[clamped];
+      document.getElementById('mobile-level-label').textContent = profile.label;
+      document.getElementById('desktop-level-badge').textContent = profile.short;
+      document.getElementById('desktop-footing-word').textContent = profile.footing;
+
+      const tooltip = document.getElementById('desktop-slider-tooltip');
+      if (tooltip) tooltip.textContent = profile.footing;
+      const desktopSlider = document.getElementById('confidence-slider-desktop');
+      const mobileSlider = document.getElementById('confidence-slider-mobile');
+      if (desktopSlider) desktopSlider.title = `${profile.footing} (Level ${clamped}/5)`;
+      if (mobileSlider) mobileSlider.title = `${profile.footing} (Level ${clamped}/5)`;
+
+      updateCharacterExpression(clamped, easedOff);
+      renderCanvas();
+    }
+
+    function updateSceneHeader() {
+      const scenario = getCurrentScenario();
+      document.getElementById('active-scenario-title').textContent = scenario.title;
+      document.getElementById('active-scenario-desc').textContent = scenario.description;
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const isCurrent = btn.dataset.mode === state.activeMode;
+        if (isCurrent) {
+          btn.className = 'mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-paper text-ink shadow-sm transition';
+        } else {
+          btn.className = 'mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkmuted hover:text-ink transition';
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDER CENTRE GAME CANVAS
+    // =========================================================================
+    function renderCanvas() {
+      updateSceneHeader();
+      const canvas = document.getElementById('match-canvas');
+      const scenario = getCurrentScenario();
+
+      if (state.activeMode === 'echo') {
+        renderEchoBlock(canvas, scenario);
+      } else if (state.activeMode === 'pulse') {
+        renderDecoderBlock(canvas, scenario);
+      } else if (state.activeMode === 'notes') {
+        renderQuickNoteBlock(canvas, scenario);
+      }
+    }
+
+    /**
+     * MODE 1: EVERYDAY LINE & REPLIES (With Collapsible Accordions)
+     */
+    function renderEchoBlock(canvas, scenario) {
+      const turn = scenario.turns[state.turnIndex] || scenario.turns[0];
+      const meaningOpen = state.accordionOpen.meaning || LEVEL_PROFILES[state.confidenceLevel].openMeaningByDefault;
+
+      const responsesHtml = turn.responses.map((resp, idx) => {
+        const isUnlocked = state.confidenceLevel >= resp.minLevel;
+        const isSelected = state.selectedResponseIndex === idx;
+
+        if (!isUnlocked) {
+          return `
+            <div class="p-4 rounded-2xl bg-linen/70 border border-ink/10 opacity-75 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold text-inkmuted">${resp.register}</span>
+                <p class="text-xs sm:text-sm text-inkmuted mt-0.5">Slide to Level ${resp.minLevel}+ to open this line.</p>
+              </div>
+              <span class="text-xs font-mono text-inkmuted px-2.5 py-1 rounded-lg bg-paper border border-ink/10 shrink-0">LVL ${resp.minLevel}+</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border transition cursor-pointer ${
+            isSelected
+              ? 'bg-pinelight/75 border-pine shadow-sm'
+              : 'bg-birch/75 hover:bg-linen/85 border-ink/10'
+          }" onclick="selectResponse(${idx})">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-mono font-semibold ${resp.minLevel >= 4 ? 'text-clay' : 'text-pine'}">
+                ${resp.register}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); speakFinnish('${resp.puhekieli.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-paper hover:bg-pinelight border border-ink/10 text-xs font-medium text-ink">
+                  ▶ Listen
+                </button>
+                <button type="button" onclick="event.stopPropagation(); saveToDeck('${resp.puhekieli.replace(/'/g, "\\'")}', '${resp.meaning.replace(/'/g, "\\'")}', '${scenario.title.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-paper hover:bg-pinelight border border-ink/10 text-xs font-medium text-ink">
+                  + Save
+                </button>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg font-semibold text-ink leading-snug">${resp.puhekieli}</p>
+
+            ${
+              isSelected
+                ? `<div class="mt-3 pt-3 border-t border-ink/10 text-xs sm:text-sm text-ink space-y-1 fade-in">
+                     <p class="text-inkmuted"><strong class="text-ink">Meaning:</strong> ${resp.meaning}</p>
+                     <p class="text-pine font-medium"><strong class="text-ink">Vibe:</strong> ${resp.impact}</p>
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      canvas.innerHTML = `
+        <div class="fade-in space-y-5">
+          <!-- Spoken Line Card -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-birch border border-ink/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs sm:text-sm font-medium text-inkmuted">${turn.speaker} · ${state.turnIndex + 1}/${scenario.turns.length}</span>
+              <button type="button" onclick="speakFinnish('${turn.puhekieli.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl bg-pine text-paper hover:bg-pine/90 text-xs sm:text-sm font-semibold transition">
+                ▶ Hear Line
+              </button>
+            </div>
+
+            <p class="font-display text-lg sm:text-2xl font-bold text-ink leading-snug">
+              “${turn.puhekieli}”
+            </p>
+
+            <!-- Collapsible Accordions for Extra Breakdown -->
+            <div class="mt-4 space-y-2">
+              <!-- Accordion 1: Meaning -->
+              <div class="rounded-xl bg-paper border border-ink/10 overflow-hidden">
+                <button type="button" onclick="toggleAccordion('meaning')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left text-xs sm:text-sm font-medium text-ink hover:bg-linen/60 transition">
+                  <span>Meaning (${state.framingLanguage})</span>
+                  <span class="font-mono text-inkmuted">${meaningOpen ? '−' : '+'}</span>
+                </button>
+                ${
+                  meaningOpen
+                    ? `<div class="px-3.5 pb-3 pt-1 text-xs sm:text-sm text-inkmuted border-t border-ink/5 fade-in">${turn.meaning}</div>`
+                    : ''
+                }
+              </div>
+
+              <!-- Accordion 2: Word Hint -->
+              <div class="rounded-xl bg-paper border border-ink/10 overflow-hidden">
+                <button type="button" onclick="toggleAccordion('note')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left text-xs sm:text-sm font-medium text-ink hover:bg-linen/60 transition">
+                  <span>Spoken clue</span>
+                  <span class="font-mono text-inkmuted">${state.accordionOpen.note ? '−' : '+'}</span>
+                </button>
+                ${
+                  state.accordionOpen.note
+                    ? `<div class="px-3.5 pb-3 pt-1 text-xs sm:text-sm text-ochre font-medium border-t border-ink/5 fade-in">${turn.note}</div>`
+                    : ''
+                }
+              </div>
+
+              <!-- Accordion 3: Standard Kirjakieli -->
+              <div class="rounded-xl bg-paper border border-ink/10 overflow-hidden">
+                <button type="button" onclick="toggleAccordion('kirjakieli')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left text-xs sm:text-sm font-medium text-ink hover:bg-linen/60 transition">
+                  <span>Standard written (kirjakieli)</span>
+                  <span class="font-mono text-inkmuted">${state.accordionOpen.kirjakieli ? '−' : '+'}</span>
+                </button>
+                ${
+                  state.accordionOpen.kirjakieli
+                    ? `<div class="px-3.5 pb-3 pt-1 text-xs sm:text-sm text-ink border-t border-ink/5 fade-in">${turn.kirjakieli}</div>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Playful Reply Choices -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-xs sm:text-sm font-semibold text-ink">Try a reply</h2>
+              <span class="text-xs text-inkmuted">Tap to inspect</span>
+            </div>
+            <div class="space-y-2.5">
+              ${responsesHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Progression Controls -->
+        <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-2">
+          <button type="button" onclick="prevTurn()" ${state.turnIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-linen hover:bg-pinelight disabled:opacity-35 text-xs sm:text-sm font-medium text-ink transition">
+            ← Back
+          </button>
+          ${
+            state.turnIndex < scenario.turns.length - 1
+              ? `<button type="button" onclick="nextTurn()" class="px-4 py-2 rounded-xl bg-pine hover:bg-pine/90 text-paper font-semibold text-xs sm:text-sm transition">
+                   Next Step →
+                 </button>`
+              : `<button type="button" onclick="switchMode('notes')" class="px-4 py-2 rounded-xl bg-pinelight hover:bg-pine hover:text-paper border border-pine/30 text-pine font-semibold text-xs sm:text-sm transition">
+                   Quick Note →
+                 </button>`
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * MODE 2: PUHEKIELI CLUE MATCH
+     */
+    function renderDecoderBlock(canvas, scenario) {
+      const pairs = scenario.decoderPairs;
+      const showClues = state.confidenceLevel <= 2;
+
+      const leftCards = pairs.map((item, idx) => {
+        const matched = state.decoderMatchedIds.includes(idx);
+        const selected = state.decoderSelectedLeft === idx;
+        return `
+          <button type="button" ${matched ? 'disabled' : ''} onclick="selectDecoderLeft(${idx})"
+            class="w-full text-left p-3.5 rounded-2xl border transition ${
+              matched
+                ? 'bg-pinelight/50 border-pine/20 text-inkmuted line-through cursor-default'
+                : selected
+                  ? 'bg-pinelight border-pine text-ink shadow-sm'
+                  : 'bg-birch hover:bg-linen border-ink/10 text-ink'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm sm:text-base">${item.spoken}</span>
+              <span onclick="event.stopPropagation(); speakFinnish('${item.spoken.replace(/'/g, "\\'")}')" class="text-xs text-pine font-semibold px-2.5 py-1 rounded-lg bg-paper border border-ink/10">▶</span>
+            </div>
+            ${showClues && !matched ? `<span class="block text-xs text-ochre mt-1">${item.clue}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const rightOrder = pairs.map((_, i) => i).reverse();
+      const rightCards = rightOrder.map(idx => {
+        const item = pairs[idx];
+        const matched = state.decoderMatchedIds.includes(idx);
+        return `
+          <button type="button" ${matched ? 'disabled' : ''} onclick="selectDecoderRight(${idx})"
+            class="w-full text-left p-3.5 rounded-2xl border transition ${
+              matched
+                ? 'bg-pinelight/50 border-pine/20 text-inkmuted cursor-default'
+                : 'bg-birch hover:bg-linen border-ink/10 text-ink'
+            }">
+            <span class="block text-xs sm:text-sm font-semibold">${item.meaning}</span>
+            ${state.confidenceLevel <= 2 ? `<span class="block text-xs text-inkmuted mt-0.5">${item.standard}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const allDone = state.decoderMatchedIds.length === pairs.length;
+
+      canvas.innerHTML = `
+        <div class="fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display text-base sm:text-lg font-bold text-ink">Spoken Clue Match</h2>
+              <p class="text-xs sm:text-sm text-inkmuted">Pair what you hear on the street with what it means.</p>
+            </div>
+            <button type="button" onclick="resetDecoder()" class="px-3.5 py-1.5 rounded-xl bg-linen hover:bg-pinelight border border-ink/10 text-xs sm:text-sm font-medium text-ink">
+              Reset
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="space-y-2.5">
+              <span class="text-xs font-semibold text-pine block">Heard</span>
+              ${leftCards}
+            </div>
+            <div class="space-y-2.5">
+              <span class="text-xs font-semibold text-inkmuted block">Meaning</span>
+              ${rightCards}
+            </div>
+          </div>
+
+          ${
+            allDone
+              ? `<div class="mt-5 p-4 rounded-2xl bg-pinelight border border-pine/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 fade-in">
+                   <div>
+                     <p class="text-sm font-semibold text-ink">All matched.</p>
+                     <p class="text-xs sm:text-sm text-inkmuted">Jump back to lines or jot a quick note in your own words.</p>
+                   </div>
+                   <button type="button" onclick="switchMode('notes')" class="px-4 py-2 rounded-xl bg-pine text-paper font-semibold text-xs sm:text-sm shrink-0">
+                     Quick Note →
+                   </button>
+                 </div>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * MODE 3: QUICK NOTE (Lightweight user note in own language, without extra screens)
+     */
+    function renderQuickNoteBlock(canvas, scenario) {
+      const currentFooting = LEVEL_PROFILES[state.confidenceLevel].footing;
+
+      canvas.innerHTML = `
+        <div class="fade-in space-y-5">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold text-ink">Quick Note</h2>
+            <p class="text-xs sm:text-sm text-inkmuted mt-0.5">Jot down what came up in <strong class="text-ink">${scenario.title}</strong> in ${state.framingLanguage}. Your footing is set on the slider as <strong class="text-pine">${currentFooting}</strong>.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-birch border border-ink/10 space-y-3">
+            <label for="quick-note-input" class="block text-xs sm:text-sm font-semibold text-ink">
+              Your note (${state.framingLanguage}):
+            </label>
+            <textarea id="quick-note-input" rows="3" oninput="state.quickNoteText = this.value"
+              placeholder="Write a real detail, a phrase you noticed, or how the moment went..."
+              class="w-full rounded-xl bg-paper border border-ink/15 px-3.5 py-2.5 text-sm text-ink placeholder-inkmuted/60 focus:outline-none focus:border-pine">${state.quickNoteText}</textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-xs text-inkmuted">Current slider footing: <strong>${currentFooting}</strong></span>
+              <button type="button" onclick="saveQuickNoteToDeck()" class="px-4 py-2 rounded-xl bg-pine hover:bg-pine/90 text-paper font-semibold text-xs sm:text-sm transition">
+                Save to Pocket Deck
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function switchMode(mode) {
+      state.activeMode = mode;
+      renderCanvas();
+    }
+
+    function toggleAccordion(key) {
+      state.accordionOpen[key] = !state.accordionOpen[key];
+      renderCanvas();
+    }
+
+    function selectResponse(idx) {
+      state.selectedResponseIndex = idx;
+      renderCanvas();
+    }
+
+    function nextTurn() {
+      const scenario = getCurrentScenario();
+      if (state.turnIndex < scenario.turns.length - 1) {
+        state.turnIndex++;
+        state.selectedResponseIndex = null;
+        renderCanvas();
+      }
+    }
+
+    function prevTurn() {
+      if (state.turnIndex > 0) {
+        state.turnIndex--;
+        state.selectedResponseIndex = null;
+        renderCanvas();
+      }
+    }
+
+    function selectDecoderLeft(idx) {
+      state.decoderSelectedLeft = idx;
+      renderCanvas();
+    }
+
+    function selectDecoderRight(idx) {
+      if (state.decoderSelectedLeft === null) {
+        showToast('Pick a spoken phrase on the left first.');
+        return;
+      }
+      if (state.decoderSelectedLeft === idx) {
+        state.decoderMatchedIds.push(idx);
+        state.decoderSelectedLeft = null;
+        const pair = getCurrentScenario().decoderPairs[idx];
+        showToast(`Matched: "${pair.spoken}"`);
+      } else {
+        state.decoderSelectedLeft = null;
+        showToast('Try another match.');
+      }
+      renderCanvas();
+    }
+
+    function resetDecoder() {
+      state.decoderSelectedLeft = null;
+      state.decoderMatchedIds = [];
+      renderCanvas();
+    }
+
+    function setDebriefField(key, val) {
+      state.debriefState[key] = val;
+      renderCanvas();
+    }
+    function saveQuickNoteToDeck() {
+      const scenario = getCurrentScenario();
+      const footing = LEVEL_PROFILES[state.confidenceLevel].footing;
+      const body = state.quickNoteText.trim() || `Footing: ${footing}`;
+      saveToDeck(`[${footing}] ${scenario.title}`, body, `${state.framingLanguage}`);
+    }
+
+    // =========================================================================
+    // MODALS & CUSTOM SCENE ASSEMBLY
+    // =========================================================================
+    function renderPresetList() {
+      const container = document.getElementById('preset-list');
+      container.innerHTML = SCENARIOS.map((sc, idx) => `
+        <button type="button" onclick="choosePresetScenario(${idx})"
+          class="text-left p-3.5 rounded-2xl bg-birch hover:bg-linen border border-ink/10 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-sm sm:text-base font-bold text-ink">${sc.title}</span>
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-pinelight text-pine font-medium shrink-0">${sc.tag}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-inkmuted mt-1">${sc.description}</p>
+        </button>
+      `).join('');
+    }
+
+    function choosePresetScenario(idx) {
+      state.customScenario = null;
+      state.activeScenarioIndex = idx;
+      state.activeMode = 'echo';
+      state.turnIndex = 0;
+      state.selectedResponseIndex = null;
+      state.decoderMatchedIds = [];
+      state.decoderSelectedLeft = null;
+      document.getElementById('scenario-modal').classList.add('hidden');
+      renderCanvas();
+      showToast(SCENARIOS[idx].title);
+    }
+
+    function buildCustomScenario() {
+      const raw = document.getElementById('custom-scenario-input').value.trim();
+      if (!raw) {
+        showToast('Type a moment first.');
+        return;
+      }
+
+      state.customScenario = {
+        id: 'custom',
+        title: raw.slice(0, 48) + (raw.length > 48 ? '...' : ''),
+        tag: 'Your Moment',
+        description: raw,
+        turns: [
+          {
+            speaker: 'Local Speaker',
+            puhekieli: 'No moi, mites voin auttaa? Mul on vähän kiire täs.',
+            kirjakieli: 'No hei, kuinka voin auttaa? Minulla on hieman kiire tässä.',
+            meaning: 'Well hi, how can I help? I’m in a bit of a hurry here.',
+            note: '"Mites voin auttaa" = How can I help · "Täs" = tässä (here)',
+            responses: [
+              {
+                register: 'Easy & Clear',
+                minLevel: 1,
+                puhekieli: 'Moi! Tää kestää vaan hetken—haluun varmistaa yhen jutun.',
+                kirjakieli: 'Hei! Tämä kestää vain hetken—haluan varmistaa yhden asian.',
+                meaning: 'Hi! Just a quick moment—I want to check one thing.',
+                impact: 'Calm, natural, no over-explaining.'
+              },
+              {
+                register: 'Peer-Level',
+                minLevel: 3,
+                puhekieli: 'Moro, katotaan tää nopee läpi nii päästään molemmat jatkaa.',
+                kirjakieli: 'Hei, katsotaan tämä nopeasti läpi niin pääsemme molemmat jatkamaan.',
+                meaning: 'Hey, let’s run through this quickly so we can both keep moving.',
+                impact: 'Friendly and straightforward.'
+              },
+              {
+                register: 'Firm Ground (Level 4+)',
+                minLevel: 4,
+                puhekieli: 'Ei tässä mee kauaa, mut hoidetaan tää nyt kerralla kuntoon.',
+                kirjakieli: 'Ei tässä mene kauan, mutta hoidetaan tämä nyt kerralla kuntoon.',
+                meaning: 'Doesn’t take long, let’s sort it out properly now.',
+                impact: 'Steady if someone tries to brush you off.'
+              }
+            ]
+          }
+        ],
+        decoderPairs: [
+          { spoken: 'Yhen jutun', standard: 'Yhden asian', meaning: 'One thing', clue: 'Dropped "d" in yhden' },
+          { spoken: 'Katotaan nopee', standard: 'Katsotaan nopeasti', meaning: 'Let’s look quickly', clue: 'Everyday spoken phrasing' },
+          { spoken: 'Kerralla kuntoon', standard: 'Kerralla valmiiksi', meaning: 'Sorted in one go', clue: 'Practical idiom' },
+          { spoken: 'Mites voin auttaa', standard: 'Kuinka voin auttaa', meaning: 'How can I help', clue: 'Casual opener' }
+        ]
+      };
+
+      state.activeMode = 'echo';
+      state.turnIndex = 0;
+      state.selectedResponseIndex = null;
+      state.decoderMatchedIds = [];
+      state.decoderSelectedLeft = null;
+      document.getElementById('scenario-modal').classList.add('hidden');
+      renderCanvas();
+      showToast('Scene ready');
+    }
+
+    function renderDeckModal() {
+      const container = document.getElementById('deck-items-container');
+      if (state.pocketDeck.length === 0) {
+        container.innerHTML = `<p class="text-sm text-inkmuted">No saved lines yet. Tap “+ Save” on any phrase.</p>`;
+        return;
+      }
+      container.innerHTML = state.pocketDeck.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-birch border border-ink/10 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono text-pine font-semibold">${item.context}</span>
+            <p class="text-sm sm:text-base font-semibold text-ink mt-0.5">${item.puhekieli}</p>
+            <p class="text-xs sm:text-sm text-inkmuted mt-0.5">${item.meaning}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="speakFinnish('${item.puhekieli.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-paper hover:bg-pinelight border border-ink/10 text-xs text-pine" title="Play">▶</button>
+            <button type="button" onclick="removeDeckItem(${idx})" class="p-2 rounded-xl bg-paper hover:bg-claylight border border-ink/10 text-xs text-inkmuted hover:text-clay" title="Remove">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeDeckItem(idx) {
+      state.pocketDeck.splice(idx, 1);
+      updateDeckBadge();
+      renderDeckModal();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('confidence-slider-mobile').addEventListener('input', (e) => {
+        setConfidenceLevel(e.target.value, false);
+      });
+      document.getElementById('confidence-slider-desktop').addEventListener('input', (e) => {
+        setConfidenceLevel(e.target.value, false);
+      });
+
+      const easeOffHandler = () => {
+        const nextVal = Math.max(1, state.confidenceLevel - 1);
+        setConfidenceLevel(nextVal, true);
+      };
+      document.getElementById('panic-ease-mobile').addEventListener('click', easeOffHandler);
+      document.getElementById('panic-ease-desktop').addEventListener('click', easeOffHandler);
+
+      document.getElementById('cycle-persona-btn').addEventListener('click', cyclePersona);
+      document.getElementById('kaveri-portrait-btn').addEventListener('click', cyclePersona);
+      document.querySelectorAll('.persona-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectPersona(parseInt(btn.dataset.personaIdx, 10));
+        });
+      });
+
+      // More Play Dropdown Menu
+      const morePlayBtn = document.getElementById('more-play-btn');
+      const morePlayMenu = document.getElementById('more-play-menu');
+      morePlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = morePlayMenu.classList.contains('hidden');
+        morePlayMenu.classList.toggle('hidden', !isHidden);
+        morePlayBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.addEventListener('click', () => {
+        morePlayMenu.classList.add('hidden');
+        morePlayBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.querySelectorAll('.play-menu-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pick = btn.dataset.playPick;
+          morePlayMenu.classList.add('hidden');
+          if (pick === 'pulse') {
+            switchMode('pulse');
+          } else if (pick === 'echo') {
+            switchMode('echo');
+          } else if (pick === 'notes') {
+            switchMode('notes');
+          } else if (pick === 'conflict') {
+            const conflictIdx = SCENARIOS.findIndex(s => s.id === 'conflict_prep');
+            if (conflictIdx !== -1) {
+              choosePresetScenario(conflictIdx);
+            }
+          }
+        });
+      });
+
+      document.getElementById('toggle-dialect-btn').addEventListener('click', () => {
+        state.dialect = state.dialect === 'Tampere' ? 'Helsinki' : 'Tampere';
+        document.getElementById('toggle-dialect-btn').textContent = state.dialect === 'Tampere' ? 'TRE · Tampere' : 'HKI · Helsinki';
+        showToast(`Regional focus: ${state.dialect}`);
+      });
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+
+      document.getElementById('open-scenario-modal-btn').addEventListener('click', () => {
+        renderPresetList();
+        document.getElementById('scenario-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-scenario-modal').addEventListener('click', () => {
+        document.getElementById('scenario-modal').classList.add('hidden');
+      });
+      document.getElementById('framing-language-select').addEventListener('change', (e) => {
+        state.framingLanguage = e.target.value;
+        renderCanvas();
+      });
+      document.getElementById('build-custom-scenario-btn').addEventListener('click', buildCustomScenario);
+
+      document.getElementById('open-deck-modal-btn').addEventListener('click', () => {
+        renderDeckModal();
+        document.getElementById('deck-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-deck-modal').addEventListener('click', () => {
+        document.getElementById('deck-modal').classList.add('hidden');
+      });
+
+      updateDeckBadge();
+      setConfidenceLevel(3, false);
+    });
+  </script>
+</body>
+</html>
