@@ -28,8 +28,11 @@ I am doing a UX course at Metropolia, and for one of the exercises I need to do 
 
 **Questions:**
 Q1: Where does Suomi language show up in your daily life currently, if at all?
+
 Q2: How smoothly does your work and daily life run in English? Have you ever hit a real wall without Suomi language skills?
+
 Q3: Looking at Suomi from the outside, what makes it feel unapproachable or not worth the effort?
+
 Q4: If learning it didn't look like textbooks or in-person courses, are there any low-stakes, practical ways you'd actually want to engage in Suomi?
 
 **Summary themes:**
