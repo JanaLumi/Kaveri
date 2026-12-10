@@ -27,6 +27,7 @@ These questions are respectful of my contacts' time, avoid patronising "gamer" t
 I am doing a UX course at Metropolia, and for one of the exercises I need to do a small preliminary study of potential users of a game, in this case a Suomi language game. Regardless of your experience, interest or level with the Suomi language, would you have a few minutes to respond to four short questions here in the chat?
 
 **Questions:**
+
 Q1: Where does Suomi language show up in your daily life currently, if at all?
 
 Q2: How smoothly does your work and daily life run in English? Have you ever hit a real wall without Suomi language skills?
@@ -65,17 +66,17 @@ HEURISTIC 4: PARTICIPATION, INTRINSIC MOTIVATIONS & INVITATIONS TO PARTICIPATE
 
 ### PARTICIPANT INTERVIEW SUMMARY & PATTERNS (P1-P10)
 
-Key Takeaways & Design Tensions to Watch:
+**Key Takeaways & Design Tensions to Watch:**
 - Errand-anchored vs. high-stakes split: Most participants operate smoothly in English day to day and only hit friction in specific moments (childcare updates, delivery calls, healthcare/schooling, or job hunting), while a smaller subset navigates daily Suomi work/life or avoids structured learning altogether due to time/energy limits or structural frustration. Designing for under-60-second, zero-calendar-overhead micro-encounters fits the whole spectrum without forcing rigid study schedules.
 - Protecting dignity and agency: The rejection of textbook drills, app fatigue, and the fear of sounding like a struggling child or getting stuck in kirjakieli vs. puhekieli point toward receptive, low-stakes, adult-toned mechanics (listening, noticing, shadowing whole phrases privately) before any public output is expected.
 - Instant rescue vs. exploratory play: There is a clear functional split between ambient/exploratory moments (supermarkets, radio, local walks, peer practice) and acute edge cases (a delivery call or urgent service interaction where fast comprehension matters most). Keeping those modes distinct prevents an "escape-hatch" tool from feeling like a stressful test.
 
-Cohort breakdown:
+**Cohort breakdown:**
 - High-stakes / daily Suomi use: P2 and P5.
 - English-insulated with situational or routine-based hooks: P1, P3, P4, P6, P8, and P10.
 - Low-ROI / structurally alienated or detached: P7 and P9.
 
-Patterns, trends & individual nuances across P1-P10:
+**Patterns, trends & individual nuances across P1-P10:**
 - English insulation punctuated by edge cases: Most participants move through daily routines smoothly in English (P1, P3, P4, P6, P7, P8, P9, P10), only hitting friction in specific moments such as daycare updates, delivery calls, healthcare, or job hunting.
 - The kirjakieli vs. puhekieli wall: Formal study and textbook phrasing frequently fail in live spoken contexts (P3, P5, P8, P9), where rapid speech, regional variation, or gatekeeping blocks real exchange.
 - Resistance to infantilisation and rigid drills: Participants push back against juvenile tropes, app exhaustion, grammar drills, or feeling like a child struggling to speak (P2, P3, P8, P9).
@@ -132,7 +133,7 @@ Sliding down or tapping Ease off immediately dials back the pressure without pen
 
 **Prototype and next steps for real-world use:**
 
-Live Demo: https://janalumi.github.io/Kaveri/
+Live Demo: [https://janalumi.github.io/Kaveri/](https://janalumi.github.io/Kaveri/)
 
 The interactive HTML/CSS/JS prototype demonstrates the responsive three-zone layout, the five-point footing slider, audio playback, accordions, and modular play blocks. Turning this prototype into a full, lively experience for real users will require:
 - AI integration: Dynamic scenario generation and live adaptation in the user's own language and spoken puhekieli.
